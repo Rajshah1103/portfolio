@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
+import { LiveClock } from "@/components/motion/live-clock"
+import { SectionHeading } from "@/components/section-heading"
 
 const now = [
   {
@@ -32,9 +34,9 @@ export function Now() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <motion.h2 variants={fadeUp} className="text-sm font-semibold text-foreground mb-5">
-            Now
-          </motion.h2>
+          <motion.div variants={fadeUp} className="mb-5">
+            <SectionHeading index={6} title="Now" />
+          </motion.div>
 
           <div className="space-y-4">
             {now.map((item) => (
@@ -42,7 +44,10 @@ export function Now() {
                 <span className="text-xs font-mono text-muted-foreground w-28 shrink-0 pt-0.5">
                   {item.label}
                 </span>
-                <p className="text-sm text-muted-foreground leading-6">{item.text}</p>
+                <p className="text-sm text-muted-foreground leading-6 flex items-center gap-2">
+                  {item.text}
+                  {item.label === "location" && <LiveClock className="size-4 shrink-0" />}
+                </p>
               </motion.div>
             ))}
           </div>

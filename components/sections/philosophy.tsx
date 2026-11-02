@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
+import { SectionHeading } from "@/components/section-heading"
 
 const principles = [
   "Simplicity scales. Complex systems emerge from simple, well-defined primitives.",
@@ -20,9 +21,9 @@ export function Philosophy() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <motion.h2 variants={fadeUp} className="text-sm font-semibold text-foreground mb-5">
-            Principles
-          </motion.h2>
+          <motion.div variants={fadeUp} className="mb-5">
+            <SectionHeading index={5} title="Principles" />
+          </motion.div>
 
           <ul className="space-y-2">
             {principles.map((p, i) => (

@@ -1,7 +1,7 @@
 import { Hero } from "@/components/sections/hero"
+import { About } from "@/components/sections/about"
 import { Experience } from "@/components/sections/experience"
 import { Projects } from "@/components/sections/projects"
-// import { Writing } from "@/components/sections/writing"
 import { TechStack } from "@/components/sections/tech-stack"
 import { Philosophy } from "@/components/sections/philosophy"
 import { Now } from "@/components/sections/now"
@@ -12,9 +12,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <About />
       <Experience />
       <Projects />
-      {/* <Writing /> */}
       <TechStack />
       <Philosophy />
       <Now />

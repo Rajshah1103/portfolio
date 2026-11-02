@@ -1,20 +1,35 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { Mail } from "lucide-react"
+import { Check, Mail } from "lucide-react"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/data"
 import { GithubIcon, LinkedinIcon } from "@/components/icons"
+import { useToast } from "@/components/toast-provider"
+import { SectionHeading } from "@/components/section-heading"
 
-const EMAIL = "shahraj.1103@gmail.com"
+// Icon cross-fade mechanic adapted from opensourceui.in's Copy to Clipboard
+// button — kept flat/token-based rather than its raised-keycap chrome.
+const COPY_RESET_MS = 1600
 
 export function Contact() {
+  const { showToast } = useToast()
   const [copied, setCopied] = useState(false)
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current) clearTimeout(resetTimer.current)
+    }
+  }, [])
 
   const copyEmail = () => {
     navigator.clipboard.writeText(EMAIL).then(() => {
+      showToast({ title: "Email copied", description: EMAIL, status: "success", duration: 2200 })
       setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      if (resetTimer.current) clearTimeout(resetTimer.current)
+      resetTimer.current = setTimeout(() => setCopied(false), COPY_RESET_MS)
     })
   }
 
@@ -27,47 +42,53 @@ export function Contact() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <motion.h2 variants={fadeUp} className="text-sm font-semibold text-foreground mb-4">
-            Get in touch
-          </motion.h2>
+          <motion.div variants={fadeUp} className="mb-4">
+            <SectionHeading index={7} title="Get in touch" />
+          </motion.div>
 
           <motion.p variants={fadeUp} className="text-sm text-muted-foreground leading-6 max-w-sm mb-5">
-            Whether it's a system design conversation, an open-source collaboration, or an
-            interesting engineering role — I'm happy to talk.
+            Whether it&apos;s a system design conversation, an open-source collaboration, or an
+            interesting engineering role — I&apos;m happy to talk.
           </motion.p>
 
           <motion.div variants={fadeUp} className="flex items-center gap-5">
             <button
               onClick={copyEmail}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2 cursor-pointer"
+              className={`text-sm transition-colors flex items-center gap-2 cursor-pointer ${
+                copied ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground hover:text-foreground"
+              }`}
             >
-              <Mail className="size-4 shrink-0" />
-              <span className={`transition-all duration-150 ${copied ? "text-emerald-500" : ""}`}>
-                {copied ? "copied!" : EMAIL}
+              <span className="relative size-4 shrink-0">
+                <Mail
+                  className={`absolute inset-0 size-4 transition-opacity duration-200 ${copied ? "opacity-0" : "opacity-100 delay-200 duration-300"}`}
+                />
+                <Check
+                  className={`absolute inset-0 size-4 transition-opacity duration-200 ${copied ? "opacity-100 delay-200 duration-300" : "opacity-0"}`}
+                />
               </span>
+              <span>{copied ? "Copied" : EMAIL}</span>
             </button>
           </motion.div>
 
           <motion.div variants={fadeUp} className="flex items-center gap-4 mt-6">
             <a
-              href="https://github.com/Rajshah1103"
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-muted-foreground hover:text-foreground hover:-translate-y-0.5 transition-[color,transform]"
             >
               <GithubIcon className="size-[18px]" />
             </a>
             <a
-              href="https://linkedin.com/in/raj-shah-917ab6228"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-muted-foreground hover:text-foreground hover:-translate-y-0.5 transition-[color,transform]"
             >
               <LinkedinIcon className="size-[18px]" />
             </a>
-            {/* <a href="https://twitter.com/rajshah" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" className="text-muted-foreground hover:text-foreground transition-colors"><XIcon className="size-[18px]" /></a> */}
           </motion.div>
         </motion.div>
       </div>

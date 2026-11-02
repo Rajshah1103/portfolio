@@ -4,7 +4,9 @@ import { motion } from "framer-motion"
 import { GithubIcon, LinkedinIcon } from "@/components/icons"
 import { Mail } from "lucide-react"
 import { fadeUp, staggerContainer } from "@/lib/animations"
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/data"
 import { MusicWidget } from "@/components/music-widget"
+import { TextReveal } from "@/components/motion/text-reveal"
 
 export function Hero() {
   return (
@@ -18,10 +20,10 @@ export function Hero() {
         {/* Name + role */}
         <motion.div variants={fadeUp}>
           <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            Raj Shah
+            <TextReveal text="Raj Shah" split="char" stagger={0.02} blur={6} yOffset="30%" />
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Software Engineer · GrayQuest · shahraj.1103@gmail.com
+            Backend & Platform Engineer · GrayQuest · {EMAIL}
           </p>
         </motion.div>
 
@@ -39,7 +41,7 @@ export function Hero() {
         <motion.div variants={fadeUp} className="mt-5 flex items-center gap-3">
           <span className="text-muted-foreground/50 text-sm select-none">—</span>
           <a
-            href="https://github.com/Rajshah1103"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -48,7 +50,7 @@ export function Hero() {
             <GithubIcon className="size-4" />
           </a>
           <a
-            href="https://linkedin.com/in/raj-shah-917ab6228"
+            href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -57,7 +59,7 @@ export function Hero() {
             <LinkedinIcon className="size-4" />
           </a>
           <a
-            href="mailto:shahraj.1103@gmail.com"
+            href={`mailto:${EMAIL}`}
             aria-label="Email"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >

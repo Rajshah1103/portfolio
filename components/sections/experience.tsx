@@ -4,8 +4,10 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronRight } from "lucide-react"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
+import { ACCORDION_CHEVRON } from "@/lib/ease"
 import { experience } from "@/lib/data"
 import { TechBadge } from "@/components/tech-badge"
+import { SectionHeading } from "@/components/section-heading"
 
 const COLLAPSED_COUNT = 2
 
@@ -27,9 +29,9 @@ export function Experience() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <motion.h2 variants={fadeUp} className="text-sm font-semibold text-foreground mb-5">
-            Experience
-          </motion.h2>
+          <motion.div variants={fadeUp} className="mb-5">
+            <SectionHeading index={2} title="Experience" />
+          </motion.div>
 
           <div className="divide-y divide-border/30">
             {visible.map((role) => {
@@ -45,9 +47,13 @@ export function Experience() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex items-start gap-2">
-                        <ChevronRight
-                          className={`size-3.5 mt-0.5 shrink-0 text-muted-foreground/70 transition-transform duration-200 ${isOpen ? "rotate-90" : ""}`}
-                        />
+                        <motion.span
+                          animate={{ rotate: isOpen ? 90 : 0 }}
+                          transition={ACCORDION_CHEVRON}
+                          className="mt-0.5 shrink-0 inline-flex text-muted-foreground/70"
+                        >
+                          <ChevronRight className="size-3.5" />
+                        </motion.span>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <p className="text-sm text-foreground">{role.company}</p>

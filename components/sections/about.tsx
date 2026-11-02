@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
+import { SectionHeading } from "@/components/section-heading"
 
 export function About() {
   return (
@@ -14,24 +15,25 @@ export function About() {
           viewport={viewportOnce}
           className="space-y-4"
         >
-          <motion.h2 variants={fadeUp} className="text-sm font-semibold text-foreground">
-            About
-          </motion.h2>
+          <motion.div variants={fadeUp}>
+            <SectionHeading index={1} title="About" />
+          </motion.div>
 
-          <motion.div variants={fadeUp} className="space-y-4 text-base text-muted-foreground leading-7">
+          <motion.div variants={fadeUp} className="space-y-4 text-sm text-muted-foreground leading-6">
             <p>
-              I'm a backend engineer who cares deeply about the things that happen below the product surface:
+              I&apos;m a backend engineer who cares deeply about the things that happen below the product surface:
               how data moves reliably between services, how systems behave when a dependency is slow or down,
-              and how operators understand what's happening in production at 2am.
+              and how operators understand what&apos;s happening in production at 2am.
             </p>
             <p>
-              My work spans high-throughput Kafka pipelines, distributed rate limiters, saga-based
-              transaction systems, and the API infrastructure that ties microservices together. I like
-              problems where the correctness model matters — where "it mostly works" isn't good enough.
+              My primary stack is Python and Go. At GrayQuest I build fee-collection, payment and
+              admissions backends — FastAPI and Django services, async and Airflow pipelines, observability,
+              and Kubernetes tooling. I like problems where the correctness model matters — where
+              &quot;it mostly works&quot; isn&apos;t good enough.
             </p>
             <p>
-              Outside of systems engineering, I think about clean API design, the economics of
-              operational complexity, and why most distributed systems bugs are actually coordination bugs.
+              Outside of work I build Kafka-based side projects and developer tooling, and I think about
+              clean API design and the economics of operational complexity.
             </p>
           </motion.div>
         </motion.div>

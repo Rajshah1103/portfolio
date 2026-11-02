@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Music2 } from "lucide-react"
+import { Loader, Music2 } from "lucide-react"
 import Image from "next/image"
 
 interface Track {
@@ -53,7 +53,14 @@ export function MusicWidget() {
     return () => clearInterval(interval)
   }, [])
 
-  if (!loaded) return null
+  if (!loaded) {
+    return (
+      <div className="flex items-center gap-2 text-xs text-muted-foreground/60">
+        <Loader className="size-3 shrink-0 animate-spin" />
+        <span className="font-mono">loading</span>
+      </div>
+    )
+  }
 
   const isPlaying = track?.isPlaying
   const title = track?.title

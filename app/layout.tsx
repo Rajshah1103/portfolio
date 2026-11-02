@@ -6,6 +6,8 @@ import { Providers } from "@/components/providers"
 import { Navbar } from "@/components/navbar"
 import { CatCursor } from "@/components/cat-cursor"
 import { SmoothScroll } from "@/components/smooth-scroll"
+import { ToastProvider } from "@/components/toast-provider"
+import { CommandMenu } from "@/components/command-menu"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -26,6 +28,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://raj-portfolio.vercel.app"),
   title: "Raj Shah - Portfolio",
   description:
     "Software engineer building backend systems and interfaces that scale — async pipelines, event-driven services, and tooling that makes engineering teams faster.",
@@ -33,8 +36,9 @@ export const metadata: Metadata = {
     "Raj Shah",
     "Software Engineer",
     "Backend Engineer",
-    "Kafka",
     "Python",
+    "Go",
+    "Kafka",
     "React",
     "TypeScript",
   ],
@@ -60,11 +64,14 @@ export default function RootLayout({
     >
       <body>
         <Providers>
-          <SmoothScroll>
-            <Navbar />
-            {children}
-            <CatCursor />
-          </SmoothScroll>
+          <ToastProvider>
+            <SmoothScroll>
+              <Navbar />
+              {children}
+              <CatCursor />
+              <CommandMenu />
+            </SmoothScroll>
+          </ToastProvider>
         </Providers>
       </body>
     </html>

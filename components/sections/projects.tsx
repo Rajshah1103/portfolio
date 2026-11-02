@@ -4,8 +4,12 @@ import { motion } from "framer-motion"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
 import { projects } from "@/lib/data"
 import { GithubIcon } from "@/components/icons"
+import { ButtonLink } from "@/components/motion/button"
+import { SectionHeading } from "@/components/section-heading"
 
 export function Projects() {
+  const highlighted = projects.filter((project) => project.highlight)
+
   return (
     <section id="projects" className="px-6 py-10">
       <div className="mx-auto max-w-2xl">
@@ -15,12 +19,12 @@ export function Projects() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <motion.h2 variants={fadeUp} className="text-sm font-semibold text-foreground mb-5">
-            Projects
-          </motion.h2>
+          <motion.div variants={fadeUp} className="mb-5">
+            <SectionHeading index={3} title="Projects" />
+          </motion.div>
 
           <div className="space-y-4">
-            {projects.map((project) => (
+            {highlighted.map((project) => (
               <motion.div key={project.name} variants={fadeUp} className="group">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="text-sm text-foreground group-hover:text-primary transition-colors duration-200">{project.name}</p>
@@ -29,7 +33,7 @@ export function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${project.name} on GitHub`}
-                    className="shrink-0 text-muted-foreground/70 hover:text-muted-foreground transition-colors"
+                    className="shrink-0 inline-flex text-muted-foreground/70 hover:text-muted-foreground hover:-translate-y-0.5 transition-[color,transform]"
                   >
                     <GithubIcon className="size-3.5" />
                   </a>
@@ -43,6 +47,12 @@ export function Projects() {
               </motion.div>
             ))}
           </div>
+
+          <motion.div variants={fadeUp} className="pt-4">
+            <ButtonLink href="/projects" variant="ghost" size="sm">
+              view all projects ↓
+            </ButtonLink>
+          </motion.div>
         </motion.div>
       </div>
     </section>

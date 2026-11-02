@@ -3,10 +3,10 @@
 import { motion } from "framer-motion"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
 import { techStack } from "@/lib/data"
+import { TechBadge } from "@/components/tech-badge"
+import { SectionHeading } from "@/components/section-heading"
 
 export function TechStack() {
-  const allItems = techStack.flatMap((cat) => cat.items)
-
   return (
     <section id="stack" className="px-6 py-10">
       <div className="mx-auto max-w-2xl">
@@ -16,20 +16,28 @@ export function TechStack() {
           whileInView="visible"
           viewport={viewportOnce}
         >
-          <motion.h2 variants={fadeUp} className="text-sm font-semibold text-foreground mb-5">
-            Stack
-          </motion.h2>
-
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-1.5">
-            {allItems.map((item) => (
-              <span
-                key={item}
-                className="text-xs font-mono text-muted-foreground/70 rounded border border-border/50 bg-muted/20 px-2.5 py-1 cursor-default select-none transition-all duration-150 hover:text-foreground hover:border-border hover:bg-muted/50"
-              >
-                {item}
-              </span>
-            ))}
+          <motion.div variants={fadeUp} className="mb-5">
+            <SectionHeading index={4} title="Stack" />
           </motion.div>
+
+          <dl className="divide-y divide-border/30">
+            {techStack.map((category) => (
+              <motion.div
+                key={category.name}
+                variants={fadeUp}
+                className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[8.5rem_1fr] sm:gap-4"
+              >
+                <dt className="text-xs font-mono text-muted-foreground sm:pt-1.5">
+                  {category.name}
+                </dt>
+                <dd className="flex flex-wrap gap-1.5">
+                  {category.items.map((item) => (
+                    <TechBadge key={item} name={item} />
+                  ))}
+                </dd>
+              </motion.div>
+            ))}
+          </dl>
         </motion.div>
       </div>
     </section>
