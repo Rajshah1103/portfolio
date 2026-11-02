@@ -1,3 +1,7 @@
+export const EMAIL = "shahraj.1103@gmail.com"
+export const GITHUB_URL = "https://github.com/Rajshah1103"
+export const LINKEDIN_URL = "https://linkedin.com/in/raj-shah-917ab6228"
+
 export interface Project {
   name: string
   description: string
@@ -13,12 +17,6 @@ export interface TechCategory {
 }
 
 export interface Principle {
-  title: string
-  description: string
-  icon: string
-}
-
-export interface Expertise {
   title: string
   description: string
   icon: string
@@ -70,37 +68,25 @@ export const projects: Project[] = [
     tags: ["Kafka", "Java"],
     githubUrl: "https://github.com/Rajshah1103/webhook-engine",
   },
-  {
-    name: "kubestarter",
-    description: "Kubernetes reference repo covering core concepts with working examples",
-    longDescription:
-      "Hands-on Kubernetes repo covering Pods, Deployments, Services, ConfigMaps, Secrets, Persistent Volumes, and cluster setup guides for Minikube, Kubeadm, and EKS.",
-    tags: ["Kubernetes", "Docker"],
-    githubUrl: "https://github.com/Rajshah1103/kubestarter",
-  },
 ]
 
 /* ── Tech Stack ───────────────────────────────────────────── */
 export const techStack: TechCategory[] = [
   {
     name: "Languages",
-    items: ["JavaScript", "TypeScript", "Python", "Java"],
+    items: ["Python", "Go", "Java", "TypeScript", "JavaScript"],
   },
   {
-    name: "Frontend",
-    items: ["React", "Next.js", "Redux", "TanStack Query", "Tailwind CSS"],
+    name: "Frameworks",
+    items: ["React", "Next.js", "FastAPI", "Django", "Spring Boot", "Node.js", "Astro"],
   },
   {
-    name: "Backend",
-    items: ["FastAPI", "Django", "Spring Boot", "Node.js"],
-  },
-  {
-    name: "Systems",
-    items: ["Kafka", "Redis", "PostgreSQL", "MongoDB", "RabbitMQ"],
-  },
-  {
-    name: "Infrastructure",
-    items: ["Docker", "Kubernetes", "Prometheus", "Grafana"],
+    name: "Tools",
+    items: [
+      "Kafka", "RabbitMQ", "Redis", "gRPC", "PostgreSQL", "MySQL", "MongoDB", "OpenSearch",
+      "Airflow", "Temporal", "Docker", "Kubernetes", "Helm", "Argo CD", "Jenkins", "AWS",
+      "Prometheus", "Grafana", "Loki", "Tempo", "Sentry", "Vite",
+    ],
   },
 ]
 
@@ -129,46 +115,6 @@ export const philosophy: Principle[] = [
     description:
       "Code is read far more often than it's written. The most valuable line you can write is the one the next engineer won't need to ask about.",
     icon: "BookOpen",
-  },
-]
-
-/* ── Distributed Systems Expertise ───────────────────────── */
-export const distributedExpertise: Expertise[] = [
-  {
-    title: "Consensus & Replication",
-    description:
-      "Deep understanding of Raft and Paxos consensus algorithms, leader election, and log replication strategies.",
-    icon: "GitMerge",
-  },
-  {
-    title: "Event-Driven Architecture",
-    description:
-      "Designing event-sourced systems, CQRS pipelines, and choreography-based sagas with Kafka and schema registries.",
-    icon: "Zap",
-  },
-  {
-    title: "Distributed Caching",
-    description:
-      "Cache invalidation strategies, write-through vs. write-behind patterns, and managing cache stampede at scale.",
-    icon: "Database",
-  },
-  {
-    title: "Stream Processing",
-    description:
-      "Building stateful stream processors, windowing aggregations, and exactly-once delivery guarantees with Kafka Streams.",
-    icon: "TrendingUp",
-  },
-  {
-    title: "Fault Tolerance",
-    description:
-      "Circuit breakers, bulkheads, timeouts, retries, and graceful degradation patterns for high-availability systems.",
-    icon: "Shield",
-  },
-  {
-    title: "Observability & Tracing",
-    description:
-      "Distributed tracing with OpenTelemetry, SLO-based alerting, and building dashboards that answer the right questions.",
-    icon: "BarChart2",
   },
 ]
 
@@ -213,15 +159,20 @@ export const experience: Experience[] = [
     shortPeriod: "Sep 24 – Now",
     location: "Mumbai, India (Hybrid)",
     shortLocation: "Mumbai, IN",
-    tags: ["Python", "FastAPI", "Kafka", "Redis", "React", "TypeScript", "Prometheus", "Grafana", "Docker"],
+    tags: ["Python", "Go", "FastAPI", "Django", "Kafka", "Airflow", "Kubernetes", "Docker"],
     bullets: [
-      "Led performance optimization initiative reducing FCP and LCP by ~76% (2.5s → 0.6s), improving Core Web Vitals from Needs Improvement to Good.",
-      "Built async processing pipelines for reports, analytics, and notifications, reducing processing time by 40%.",
-      "Implemented Temporal workflows to replace hardcoded business logic with configurable, scalable orchestration.",
-      "Built Payment Page creation and edit system enabling self-serve configuration, cutting setup time by ~60%.",
-      "Developed event-driven communication layer using Kafka for reliable async processing across services.",
-      "Reduced redundant API calls by ~30% by introducing SWR and TanStack Query for caching and data fetching.",
-      "Integrated observability stack — Prometheus, Grafana, Sentry, and Mixpanel — across services for monitoring and analytics.",
+      "Migrated the Payment Pages backend from Python to Go (an I/O-bound service): CPU down 30%, p95 latency down from 700 ms to 380 ms.",
+      "Used Kafka for async processing and high-throughput workloads, with reliable delivery.",
+      "Optimized code and queries (removed N+1, added indexes, caching): p95 API latency down from 600 ms to 465 ms.",
+      "Built async and Airflow pipelines for reports and stats (3K–4.5K/day): processing down 40%, dashboards ~30% faster.",
+      "Integrated OpenSearch for search and Temporal workflows to replace hardcoded business logic.",
+      "Set up Prometheus, Grafana, Loki, Tempo and Sentry for metrics, logs and traces, speeding up debugging.",
+      "Built payment, admissions and Payments Workflow backends: cut manual effort 45–50%, turnaround 60%, collection time 50%.",
+      "Built FastAPI and Django APIs with RBAC and caching; used gRPC for service-to-service communication.",
+      "Built Podyard in Go, an EKS cluster visibility tool with Slack alerts, used by GQ teams for cluster management.",
+      "Helped migrate EC2 to EKS (Docker images, Jenkins, Helm, Argo CD, separate CI and CD) and set up Backstage and Git Flow.",
+      "Led FMS frontend performance work: Lighthouse 54 to 99, FCP 6.9 s to 0.7 s, main JS bundle down 82%.",
+      "Wrote 5 AI agent skills (incl. a Claude Code skill-routing hook) and use AI to generate tests and automate repetitive work.",
     ],
   },
   {
@@ -233,10 +184,9 @@ export const experience: Experience[] = [
     shortLocation: "Mumbai, IN",
     tags: ["React", "TypeScript", "JavaScript", "FastAPI", "Django", "Python"],
     bullets: [
-      "Built REST APIs with FastAPI and Django for internal tooling and reporting.",
-      "Developed reusable UI component library using Atomic Design principles, improving development speed and consistency.",
-      "Built dynamic dashboards with real-time data rendering, filtering, and multi-dimension reporting.",
-      "Maintained code quality using Git workflows, pre-commit hooks, and structured deployment practices.",
+      "Built REST APIs using FastAPI and Django for internal tools.",
+      "Implemented reporting and filtering systems for internal dashboards.",
+      "Maintained code quality using Git workflows and pre-commit hooks.",
     ],
   },
 ]
