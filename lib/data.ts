@@ -1,5 +1,6 @@
 export const EMAIL = "shahraj.1103@gmail.com"
 export const GITHUB_URL = "https://github.com/Rajshah1103"
+export const DOCS_URL = "https://rajshah1103.github.io"
 export const LINKEDIN_URL = "https://linkedin.com/in/raj-shah-917ab6228"
 
 export interface Project {

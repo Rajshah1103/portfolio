@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { fadeUp, staggerContainer, viewportOnce } from "@/lib/animations"
-import { projects } from "@/lib/data"
+import { DOCS_URL, projects } from "@/lib/data"
 import { GithubIcon } from "@/components/icons"
 import { ButtonLink } from "@/components/motion/button"
 import { SectionHeading } from "@/components/section-heading"
@@ -48,9 +48,12 @@ export function Projects() {
             ))}
           </div>
 
-          <motion.div variants={fadeUp} className="pt-4">
+          <motion.div variants={fadeUp} className="pt-4 flex flex-wrap gap-2">
             <ButtonLink href="/projects" variant="ghost" size="sm">
               view all projects ↓
+            </ButtonLink>
+            <ButtonLink href={DOCS_URL} target="_blank" rel="noopener noreferrer" variant="ghost" size="sm">
+              software docs & setup ↗
             </ButtonLink>
           </motion.div>
         </motion.div>

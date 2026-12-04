@@ -15,7 +15,7 @@ import {
   Wrench,
 } from "lucide-react"
 import { CommandPalette, type CommandItem } from "@/components/motion/command-palette"
-import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/data"
+import { DOCS_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/data"
 import { useToast } from "@/components/toast-provider"
 import { GithubIcon, LinkedinIcon } from "@/components/icons"
 
@@ -68,6 +68,13 @@ export function CommandMenu() {
         group: "Navigate",
         icon: Sparkles,
         onSelect: () => router.push("/projects"),
+      },
+      {
+        id: "docs",
+        label: "Open software docs & setup",
+        group: "Navigate",
+        icon: FileText,
+        onSelect: () => window.open(DOCS_URL, "_blank"),
       },
       {
         id: "toggle-theme",
