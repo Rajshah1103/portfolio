@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 
 // Set NEXT_PUBLIC_SITE_URL in your deployment env once the site has a custom domain.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://raj-portfolio.vercel.app"
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://raj-shah-me.vercel.app"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

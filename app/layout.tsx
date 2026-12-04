@@ -28,7 +28,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://raj-portfolio.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://raj-shah-me.vercel.app"),
   title: "Raj Shah - Portfolio",
   description:
     "Software engineer building backend systems and interfaces that scale — async pipelines, event-driven services, and tooling that makes engineering teams faster.",
